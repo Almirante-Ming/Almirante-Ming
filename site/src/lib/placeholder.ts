@@ -1,0 +1,17 @@
+const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+export const escapeXml = (s: string) => s.replace(/[&<>"']/g, (c) => ESCAPES[c]);
+
+/** Cover image for projects without one: title + stack on the dark theme background. */
+export function placeholderSvg(title: string, stack: string[]): string {
+  const t = escapeXml(title);
+  const s = escapeXml(stack.join(' · '));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1419"/><stop offset="1" stop-color="#1b2430"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<path d="M0 560h1200" stroke="#2e3b4a" stroke-width="2"/>
+<text x="80" y="300" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="84" font-weight="700">${t}</text>
+<text x="80" y="380" fill="#7ee0b5" font-family="ui-monospace,monospace" font-size="34">${s}</text>
+<text x="80" y="610" fill="#6b7d8f" font-family="ui-monospace,monospace" font-size="22">almirante-ming</text>
+</svg>`;
+}
