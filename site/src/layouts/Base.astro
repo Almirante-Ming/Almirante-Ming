@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { url } from '../components/url';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+    />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="home-link" href={url()}>almirante-ming</a>
+      <nav aria-label="Principal">
+        <slot name="nav" />
+        <ThemeToggle />
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <p>Conteúdo gerado a partir de arquivos markdown. <slot name="footer" /></p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding-block: 1.25rem;
+  }
+  .home-link { font-family: var(--font-mono); font-size: var(--step--1); text-decoration: none; color: var(--muted); }
+  nav { display: flex; align-items: center; gap: 1.25rem; font-size: var(--step--1); }
+  .site-footer { padding-block: 3rem; color: var(--muted); font-size: var(--step--1); border-top: 1px solid var(--line); margin-top: 4rem; }
+</style>

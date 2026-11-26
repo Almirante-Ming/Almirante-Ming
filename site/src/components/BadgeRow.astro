@@ -1,0 +1,15 @@
+---
+import type { Badge as B } from '../lib/badges';
+import Badge from './Badge.astro';
+interface Props { badges: B[]; label?: string }
+const { badges, label = 'Badges do projeto' } = Astro.props;
+---
+{badges.length > 0 && (
+  <ul class="badge-row" aria-label={label}>
+    {badges.map((b) => <li><Badge badge={b} /></li>)}
+  </ul>
+)}
+
+<style>
+  .badge-row { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0; }
+</style>

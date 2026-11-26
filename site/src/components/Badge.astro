@@ -1,0 +1,13 @@
+---
+import type { Badge } from '../lib/badges';
+interface Props { badge: Badge }
+const { badge } = Astro.props;
+---
+{badge.href
+  ? <a class="badge" href={badge.href} rel="noopener"><img src={badge.src} alt={badge.label} loading="lazy" height="20" /></a>
+  : <span class="badge"><img src={badge.src} alt={badge.label} loading="lazy" height="20" /></span>}
+
+<style>
+  .badge { display: inline-block; line-height: 0; }
+  .badge img { height: 20px; width: auto; }
+</style>

@@ -27,3 +27,4 @@ pnpm-debug.log*
 public/cv.pdf
 coverage/
 dist-nofeat/
+src/content/.nofeat-projects/

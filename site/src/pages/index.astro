@@ -1,16 +1,96 @@
 ---
----
+import { existsSync } from 'node:fs';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BadgeRow from '../components/BadgeRow.astro';
+import Cover from '../components/Cover.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import StackFilter from '../components/StackFilter.astro';
+import StatusPill from '../components/StatusPill.astro';
+import { url } from '../components/url';
+import { compareEntries } from '../lib/agents';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const [about] = await getCollection('about');
+const projects = (await getCollection('projects')).map((e) => ({ slug: e.id, data: e.data })).sort(compareEntries);
+const featured = projects.filter((p) => p.data.featured);
+const stacks = projects.flatMap((p) => p.data.stack);
+const hasCv = existsSync('public/cv.pdf');
+const a = about.data;
+---
+<Base title={`${a.name}: portfólio`} description={a.role}>
+  <section class="hero wrap">
+    <svg class="trace" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 100 H380 L440 40 H820 L860 80 H1000" />
+      <circle cx="380" cy="100" r="6" /><circle cx="820" cy="40" r="6" />
+    </svg>
+    <h1>{a.name}</h1>
+    <p class="role">{a.role}</p>
+    <div class="bio">{about.body}</div>
+    <div class="actions">
+      {hasCv && <a class="button primary" href={url('cv.pdf')}>Baixar currículo (PDF)</a>}
+      <a class="button" href={`https://github.com/${a.github}`} rel="me">GitHub</a>
+      {a.email && <a class="button" href={`mailto:${a.email}`}>E-mail</a>}
+      {a.linkedin && <a class="button" href={a.linkedin} rel="me">LinkedIn</a>}
+    </div>
+  </section>
+
+  <section class="stackband wrap" aria-labelledby="stack-h">
+    <h2 id="stack-h" class="sr-only">Ferramentas que uso</h2>
+    {a.stack.map((g) => (
+      <div class="group">
+        <h3>{g.group}</h3>
+        <BadgeRow badges={g.items} label={g.group} />
+      </div>
+    ))}
+  </section>
+
+  {featured.length > 0 && (
+    <section id="destaques" class="wrap" aria-labelledby="destaques-h">
+      <h2 id="destaques-h">Destaques</h2>
+      <div class="features">
+        {featured.map(({ slug, data }) => (
+          <a class="feature" href={url(`projects/${slug}/`)}>
+            <Cover slug={slug} title={data.title} cover={data.cover} />
+            <div class="feature-text">
+              <h3>{data.title}</h3>
+              <p>{data.summary}</p>
+              <StatusPill project={data} />
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section id="projetos" class="wrap" aria-labelledby="projetos-h">
+    <h2 id="projetos-h">Todos os projetos</h2>
+    <StackFilter stacks={stacks} />
+    <div class="parts">
+      {projects.map(({ slug, data }) => <ProjectCard slug={slug} project={data} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; padding-block: clamp(3rem, 10vw, 7rem) 3rem; }
+  .trace { position: absolute; inset: auto 0 0 0; width: 100%; height: 120px; fill: none; overflow: visible; }
+  .trace path { stroke: var(--copper); stroke-width: 2; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 1.6s 0.2s ease-out forwards; vector-effect: non-scaling-stroke; }
+  .trace circle { fill: var(--board); stroke: var(--copper); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .trace path { stroke-dashoffset: 0; } }
+  h1 { font-size: var(--step-hero); font-weight: 700; letter-spacing: -0.02em; line-height: 0.92; }
+  .role { font-size: var(--step-1); color: var(--copper); margin-top: 1rem; }
+  .bio { color: var(--muted); max-width: 60ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; padding-bottom: 5rem; }
+
+  .stackband { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; padding-block: 2rem 3rem; }
+  .group h3 { font: 500 var(--step--1) var(--font-body); color: var(--muted); margin-bottom: 0.5rem; }
+
+  section > h2 { margin-block: 3rem 1.25rem; }
+  .features { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .feature { text-decoration: none; display: grid; gap: 1rem; }
+  .feature:hover h3 { color: var(--copper); }
+  .feature-text h3 { font-size: var(--step-2); margin-bottom: 0.4rem; }
+  .feature-text p { color: var(--muted); margin-bottom: 0.5rem; }
+  .parts { border-top: 1px solid var(--line); }
+</style>

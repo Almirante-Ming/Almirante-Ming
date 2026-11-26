@@ -1,0 +1,43 @@
+/* Printed-circuit vocabulary: solder-mask board, copper traces, silkscreen text. */
+:root {
+  --board: #0f2236;
+  --board-2: #163049;
+  --board-3: #1e3d5c;
+  --copper: #d08a4e;
+  --copper-soft: #d08a4e33;
+  --silk: #e9eee9;
+  --muted: #8aa0b4;
+  --line: #2a4a69;
+  --focus: #f2c48d;
+
+  --font-display: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Modular scale, ratio 1.25 */
+  --step--1: 0.8rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+  --step-hero: clamp(3rem, 11vw, 7.5rem);
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --measure: 68ch;
+  --radius-lg: 14px;
+  --radius-sm: 4px;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --board: #e6ece7;
+  --board-2: #d9e2db;
+  --board-3: #c9d5cc;
+  --copper: #9a5a26;
+  --copper-soft: #9a5a2622;
+  --silk: #10243a;
+  --muted: #4a5f73;
+  --line: #b3c2b8;
+  --focus: #7a4214;
+  color-scheme: light;
+}

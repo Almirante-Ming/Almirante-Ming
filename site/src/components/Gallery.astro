@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { items: { src: ImageMetadata; alt: string }[] }
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="gallery" aria-label="Galeria">
+    <ul>
+      {items.map((it) => (
+        <li>
+          <a href={it.src.src} data-lightbox>
+            <Image src={it.src} alt={it.alt} width={480} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <dialog class="lightbox">
+      <form method="dialog"><button aria-label="Fechar">Fechar</button></form>
+      <img alt="" />
+    </dialog>
+  </section>
+)}
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  const img = dialog?.querySelector('img');
+  document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (!dialog || !img || typeof dialog.showModal !== 'function') return;
+      e.preventDefault();
+      img.src = a.href;
+      img.alt = a.querySelector('img')?.alt ?? '';
+      dialog.showModal();
+    }),
+  );
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  ul { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  li img { border-radius: var(--radius-sm); border: 1px solid var(--line); }
+  .lightbox { border: 1px solid var(--line); background: var(--board-2); padding: 1rem; max-width: min(92vw, 1200px); }
+  .lightbox::backdrop { background: rgb(0 0 0 / 0.75); }
+  .lightbox form { text-align: right; margin-bottom: 0.5rem; }
+  .lightbox button { font: inherit; background: none; color: var(--silk); border: 1px solid var(--line); padding: 0.2em 0.7em; cursor: pointer; }
+</style>

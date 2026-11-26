@@ -1,0 +1,37 @@
+---
+import { stackKey } from '../lib/stack';
+interface Props { stacks: string[] }
+const byKey = new Map<string, string>();
+for (const s of Astro.props.stacks) if (!byKey.has(stackKey(s))) byKey.set(stackKey(s), s);
+const chips = [...byKey].sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+---
+<div class="stack-filter" role="group" aria-label="Filtrar por stack">
+  <button type="button" data-stack-filter="*" aria-pressed="true">Todos</button>
+  {chips.map(([key, label]) => (
+    <button type="button" data-stack-filter={key} aria-pressed="false">{label}</button>
+  ))}
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-stack-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.stackFilter!;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => {
+        c.hidden = key !== '*' && !(c.dataset.stack ?? '').split(' ').includes(key);
+      });
+    }),
+  );
+</script>
+
+<style>
+  .stack-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block: 1.25rem 0.5rem; }
+  button {
+    font: var(--step--1) var(--font-mono); color: var(--muted); background: transparent; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px; padding: 0.25em 0.8em;
+  }
+  button:hover { color: var(--silk); border-color: var(--muted); }
+  button[aria-pressed='true'] { color: var(--board); background: var(--copper); border-color: var(--copper); }
+</style>

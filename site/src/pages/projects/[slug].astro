@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BadgeRow from '../../components/BadgeRow.astro';
+import Cover from '../../components/Cover.astro';
+import Gallery from '../../components/Gallery.astro';
+import StatusPill from '../../components/StatusPill.astro';
+import { url } from '../../components/url';
+import { buildBadges } from '../../lib/badges';
+
+export async function getStaticPaths() {
+  const all = await getCollection('projects');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+
+const { entry, all } = Astro.props;
+const p = entry.data;
+const isPrivate = p.visibility === 'private';
+const { Content } = await render(entry);
+const related = isPrivate
+  ? []
+  : (p.links?.related ?? []).map((s) => all.find((e) => e.id === s)).filter((e) => e !== undefined);
+---
+<Base title={`${p.title}: Almirante Ming`} description={p.summary}>
+  <a slot="nav" href={url('#projetos')}>Todos os projetos</a>
+  <article class="project wrap">
+    <header>
+      <StatusPill project={p} />
+      <h1>{p.title}</h1>
+      <p class="summary">{p.summary}</p>
+      <ul class="stack mono" aria-label="Stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+      {!isPrivate && (
+        <>
+          <BadgeRow badges={buildBadges(p)} />
+          <p class="repo-links">
+            <a href={`https://github.com/${p.repo}`}>Ver o repositório</a>
+            {p.fork && <> · fork de <a href={`https://github.com/${p.fork.upstream}`}>{p.fork.upstream}</a></>}
+            {p.links?.demo && <> · <a href={p.links.demo}>Demo</a></>}
+            {p.links?.docs && <> · <a href={p.links.docs}>Documentação</a></>}
+          </p>
+        </>
+      )}
+    </header>
+
+    <Cover slug={entry.id} title={p.title} cover={p.cover} eager />
+
+    {isPrivate
+      ? <p class="private-note">Projeto privado. Código e detalhes ainda não são públicos.</p>
+      : <div class="prose"><Content /></div>}
+
+    <Gallery items={p.gallery ?? []} />
+
+    {related.length > 0 && (
+      <aside aria-labelledby="rel-h">
+        <h2 id="rel-h">Relacionados</h2>
+        <ul class="related">
+          {related.map((r) => <li><a href={url(`projects/${r.id}/`)}>{r.data.title}</a>: {r.data.summary}</li>)}
+        </ul>
+      </aside>
+    )}
+  </article>
+</Base>
+
+<style>
+  .project { display: grid; gap: 2rem; padding-block: 2rem; }
+  header { display: grid; gap: 0.75rem; }
+  h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 700; letter-spacing: -0.02em; }
+  .summary { font-size: var(--step-1); color: var(--muted); margin: 0; }
+  .stack { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; color: var(--copper); }
+  .repo-links { margin: 0; }
+  .private-note { color: var(--muted); }
+  .related { padding-left: 1.25em; }
+  aside h2 { font-size: var(--step-2); margin-bottom: 0.75rem; }
+</style>

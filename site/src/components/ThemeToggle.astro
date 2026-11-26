@@ -1,0 +1,26 @@
+<button class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">
+  <span class="when-dark">Tema claro</span><span class="when-light">Tema escuro</span>
+</button>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  btn?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    font: inherit; color: var(--muted); background: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.3em 0.7em;
+  }
+  .theme-toggle:hover { color: var(--copper); border-color: var(--copper); }
+  .when-light { display: none; }
+  :global(:root[data-theme='light']) .when-light { display: inline; }
+  :global(:root[data-theme='light']) .when-dark { display: none; }
+</style>

@@ -1,0 +1,25 @@
+---
+import type { Project } from '../lib/schema';
+import { PRIVATE_LABEL, STATUS_LABEL } from './labels';
+interface Props { project: Project }
+const { project } = Astro.props;
+const isPrivate = project.visibility === 'private';
+---
+<span class:list={['status-pill', 'mono', project.status, { private: isPrivate }]}>
+  {isPrivate ? PRIVATE_LABEL : STATUS_LABEL[project.status]}
+</span>
+
+<style>
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap;
+    color: var(--muted);
+  }
+  .status-pill::before {
+    content: ''; width: 0.55em; height: 0.55em; border-radius: 50%;
+    border: 1.5px solid currentColor;
+  }
+  .active { color: var(--copper); }
+  .active::before { background: currentColor; }
+  .wip::before { border-style: dashed; }
+  .private { color: var(--silk); }
+</style>
