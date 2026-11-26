@@ -39,6 +39,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <a class="home-link" href={url()}>almirante-ming</a>
       <nav aria-label="Principal">
         <slot name="nav" />
+        <a href={url('llms.txt')}>llms.txt</a>
         <ThemeToggle />
       </nav>
     </header>
@@ -46,7 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <footer class="site-footer wrap">
-      <p>Conteúdo gerado a partir de arquivos markdown. <slot name="footer" /></p>
+      <p>Conteúdo gerado a partir de arquivos markdown. Agentes: leiam <a href={url('llms.txt')}>llms.txt</a>.</p>
     </footer>
   </body>
 </html>
