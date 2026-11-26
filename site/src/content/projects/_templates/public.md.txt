@@ -1,0 +1,22 @@
+---
+title: Nome do projeto              # obrigatório
+summary: Uma linha, até 160 chars   # obrigatório; aparece no card e no llms.txt
+repo: Almirante-Ming/nome-do-repo   # obrigatório para públicos; gera os badges
+# fork:                             # só para forks
+#   upstream: dono/repo-original
+status: active                      # active | maintained | wip | archived
+stack: [Python, Django]             # pelo menos 1; alimenta o filtro
+featured: false                     # true = aparece em "Destaques"
+order: 100                          # menor aparece primeiro
+# cover: ../../assets/projects/<slug>/cover.png      # sem capa → placeholder gerado
+# gallery:
+#   - { src: ../../assets/projects/<slug>/1.png, alt: Descrição da imagem }
+# coverage: { codecov: true }       # ou { value: 82 }
+# links:
+#   demo: https://...
+#   docs: https://...
+#   related: [outro-slug]
+# badges:
+#   - { label: CI, src: "https://.../badge.svg", href: "https://..." }
+---
+Corpo em markdown: o que faz, stack, como rodar.

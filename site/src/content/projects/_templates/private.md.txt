@@ -1,0 +1,12 @@
+---
+title: Nome do projeto              # obrigatório, sem URL
+summary: Uma linha com a ideia geral, sem detalhes e sem URL
+visibility: private                 # obrigatório
+status: wip
+stack: [Kotlin]
+order: 100
+# cover: ../../assets/projects/<slug>/cover.png
+# gallery:
+#   - { src: ../../assets/projects/<slug>/1.png, alt: Descrição sem URL }
+# PROIBIDO em privados: repo, fork, coverage, links, badges
+---
