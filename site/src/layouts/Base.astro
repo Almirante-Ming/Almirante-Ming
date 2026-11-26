@@ -54,10 +54,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 <style>
   .site-header {
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
     padding-block: 1.25rem;
   }
   .home-link { font-family: var(--font-mono); font-size: var(--step--1); text-decoration: none; color: var(--muted); }
-  nav { display: flex; align-items: center; gap: 1.25rem; font-size: var(--step--1); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; font-size: var(--step--1); }
   .site-footer { padding-block: 3rem; color: var(--muted); font-size: var(--step--1); border-top: 1px solid var(--line); margin-top: 4rem; }
 </style>

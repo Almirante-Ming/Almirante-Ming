@@ -21,7 +21,7 @@ para editar o site não é preciso mexer em HTML.
 
 1. Copie `src/content/projects/_templates/public.md.txt` (ou `private.md.txt`) para
    `src/content/projects/<slug>.md`. O slug deve estar em kebab-case (`meu-projeto`); ele vira a URL.
-2. Preencha o frontmatter (tabela abaixo) e escreva o corpo em markdown, em PT-BR.
+2. Preencha o frontmatter (tabela abaixo) e escreva o corpo em markdown, em PT-BR. Para linkar outro projeto no corpo, use o caminho absoluto `/Almirante-Ming/projects/<slug>/` (links relativos quebram no `.md` cru).
 3. Imagens (opcional): coloque-as em `src/assets/projects/<slug>/` e referencie com caminho relativo,
    por exemplo `cover: ../../assets/projects/<slug>/cover.png`. Sem `cover`, o site gera uma capa automática.
 4. Adicione o slug na lista `EXPECTED` de `tests/unit/content.test.ts`.
@@ -46,7 +46,7 @@ para editar o site não é preciso mexer em HTML.
 | `links` | não · privado: **proibido** | `{ demo?, docs?, related?: [slug] }` |
 | `badges` | não · privado: **proibido** | `[{ label, src, href? }]`, anexados depois dos automáticos |
 
-Regras extras para privados: `title`, `summary`, `alt` e o corpo não podem conter `http://`, `https://` ou `www.`,
+Regras extras para privados: `title`, `summary`, itens de `stack`, `alt` e o corpo não podem conter nada que pareça link (`http://`, `https://`, `www.`, `mailto:`, domínios como `nome.app` ou `site.com.br`, ou `host.tld/caminho`),
 e o corpo tem no máximo 400 caracteres (o ideal é deixá-lo vazio).
 
 ## Validar

@@ -47,6 +47,12 @@ describe('project schema', () => {
     ['summary', { summary: 'veja https://x.com' }],
     ['title', { title: 'www.x.com' }],
     ['gallery alt', { gallery: [{ src: 'a.png', alt: 'http://x' }] }],
+    ['summary (bare domain)', { summary: 'Disponível em orchid.app' }],
+    ['summary (repo path without scheme)', { summary: 'github.com/Almirante-Ming/orchid' }],
+    ['summary (mailto)', { summary: 'fale em mailto:a@b' }],
+    ['summary (.com.br domain)', { summary: 'site loja.com.br' }],
+    ['stack item', { stack: ['https://orchid.app'] }],
+    ['stack item (bare domain)', { stack: ['orchid.dev'] }],
   ])('private project rejects URL in %s', (_name, o) => {
     expect(ok(priv(o))).toBe(false);
   });
@@ -58,6 +64,10 @@ describe('validatePrivateBody', () => {
   test('rejects body over 400 chars', () => expect(validatePrivateBody('x'.repeat(401))).toMatch(/400/));
   test('rejects URL in body', () => expect(validatePrivateBody('ver https://a.b')).toMatch(/URL/));
   test('rejects www in body', () => expect(validatePrivateBody('ver www.a.b')).toMatch(/URL/));
+  test('rejects bare domain in body', () => expect(validatePrivateBody('em orchid.app')).toMatch(/URL/));
+  test('keeps tech names that contain dots', () => {
+    expect(validatePrivateBody('Feito com Node.js, Vue.js e ASP.NET.')).toBeNull();
+  });
 });
 
 describe('about schema', () => {
@@ -72,5 +82,11 @@ describe('about schema', () => {
   });
   test('rejects missing github', () => {
     expect(aboutSchema.safeParse({ name: 'A', role: 'Dev', stack: [] }).success).toBe(false);
+  });
+});
+
+describe('private projects keep common stack names', () => {
+  test.each([['Node.js'], ['Vue.js'], ['ASP.NET'], ['C#']])('%s is allowed', (name) => {
+    expect(ok(priv({ stack: [name], summary: `App em ${name}.` }))).toBe(true);
   });
 });
