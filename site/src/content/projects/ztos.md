@@ -1,6 +1,6 @@
 ---
 title: ztOS
-summary: Sistema operacional para celular com o shell ztMETRO (visual do Windows Phone 8.1) sobre Arch Linux ARM.
+summary: Porte do ztOS para o Google Pixel 7 sobre Arch Linux ARM.
 repo: Almirante-Ming/ztOS
 fork:
   upstream: Zerone-Laboratories/ztOS
@@ -11,4 +11,4 @@ order: 6
 ---
 Fork com contribuições.
 
-ztOS é um sistema para celular: o shell **ztMETRO**, escrito em C e acelerado por OpenGL, com o visual e a animação do Windows Phone 8.1, rodando sobre Arch Linux ARM e Linux mainline. Tem apps próprios, um updater e um SDK para apps em Python e Qt. O port atual é para o Samsung Galaxy S9 (starlte).
+porte do ztOS criado originalmente por Zerone-Laboratories porem modificado e readaptado para operar em aparelhos pixel, tendo o pixel 7 como aparelho de testes, o sistema conta com kernel personalizado utilizando a base Arch com um porte do omarchy para o pixel 8, os drivers e ajustes do aparelho estao sendo realizados para que funcione corretamentem, bem como o visual do sistema focado no windows phone 10.
