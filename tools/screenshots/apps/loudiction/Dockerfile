@@ -1,5 +1,7 @@
 # Build the Web (Wasm) bundle and the Spring server jar, then run it on 8765.
 FROM eclipse-temurin:25-jdk AS build
+# The Node.js that Gradle downloads for the Wasm build needs libatomic1, absent from this image.
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY . .
 # Production web bundle (the one the E2E tests use); tests are not needed for screenshots.

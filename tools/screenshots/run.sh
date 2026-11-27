@@ -59,7 +59,7 @@ docker network create --label "$LABEL" "$NET" >/dev/null
 # 2. Start the app. The app container must be reachable on $NET as "web-under-test".
 COMPOSE_ARGS=()
 if [ "$MODE" = dockerfile ]; then
-  docker build -q --label "$LABEL" --build-context shots="$APPDIR" -t "$PROJECT:latest" -f "$APPDIR/Dockerfile" "$SRC" >/dev/null
+  docker build --progress=plain --label "$LABEL" --build-context shots="$APPDIR" -t "$PROJECT:latest" -f "$APPDIR/Dockerfile" "$SRC" >/dev/null
   docker run -d --label "$LABEL" --name "$PROJECT-app" --network "$NET" --network-alias web-under-test \
     ${APP_ENV_FILE:+--env-file "$APPDIR/$APP_ENV_FILE"} "$PROJECT:latest" >/dev/null
 elif [ "$MODE" = compose ]; then
@@ -87,10 +87,26 @@ if [ -x "$APPDIR/seed.sh" ]; then
 fi
 
 # 5. Capture.
-mkdir -p "$OUT"
-docker run --rm --label "$LABEL" --network "$NET" --ipc=host --user "$(id -u):$(id -g)" -e HOME=/tmp \
-  -v "$HERE/capture:/capture:ro" -v "$APPDIR/shots.json:/shots.json:ro" -v "$OUT:/out" \
-  ${FILES_DIR:+-v "$SRC/$FILES_DIR:/files:ro"} \
-  -e BASE_URL="http://web-under-test:$PORT" "$PLAYWRIGHT_IMAGE" \
-  sh -c 'mkdir -p /tmp/pw && cd /tmp/pw && npm i --silent --no-save playwright@1.65.1 >/dev/null 2>&1 && cp /capture/capture.mjs . && node capture.mjs /shots.json /out'
+capture() {
+  mkdir -p "$OUT"
+  docker run --rm --label "$LABEL" --network "$NET" --ipc=host --user "$(id -u):$(id -g)" -e HOME=/tmp \
+    -v "$HERE/capture:/capture:ro" -v "$APPDIR/shots.json:/shots.json:ro" -v "$OUT:/out" \
+    ${FILES_DIR:+-v "$SRC/$FILES_DIR:/files:ro"} \
+    -e BASE_URL="http://web-under-test:$PORT" "$PLAYWRIGHT_IMAGE" \
+    sh -c 'mkdir -p /tmp/pw && cd /tmp/pw && npm i --silent --no-save playwright@1.65.1 >/dev/null 2>&1 && cp /capture/capture.mjs . && node capture.mjs /shots.json /out'
+}
+cap_rc=0
+capture || cap_rc=$?
+
+# HOLD=<dir>: keep the app up to iterate on shots.json. `touch <dir>/again` re-runs the
+# capture; `rm <dir>/hold` ends the run (and the cleanup still happens).
+if [ -n "${HOLD:-}" ]; then
+  mkdir -p "$HOLD"; touch "$HOLD/hold"
+  echo "[shots] holding; touch $HOLD/again to recapture, rm $HOLD/hold to finish"
+  while [ -e "$HOLD/hold" ]; do
+    if [ -e "$HOLD/again" ]; then rm -f "$HOLD/again"; cap_rc=0; capture || cap_rc=$?; echo "[shots] recapture exit=$cap_rc"; fi
+    sleep 2
+  done
+fi
 echo "[shots] done: $(ls "$OUT" | wc -l) file(s) in $OUT"
+exit "$cap_rc"
