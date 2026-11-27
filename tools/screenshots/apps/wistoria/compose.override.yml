@@ -7,9 +7,11 @@ services:
     ports: !reset []
     labels: { portfolio-shots: "1" }
   web:
+    # The repo compose has no db healthcheck: web can start before Postgres accepts connections.
+    restart: on-failure
     labels: { portfolio-shots: "1" }
     command: >
-      sh -c "python drf_reports/manage.py migrate --noinput &&
+      sh -c "python drf_reports/manage.py migrate core --noinput && python drf_reports/manage.py migrate --noinput &&
              python drf_reports/manage.py runserver 0.0.0.0:8000"
     networks:
       default: {}

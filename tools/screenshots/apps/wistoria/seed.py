@@ -27,8 +27,8 @@ room, _ = IteoRoom.objects.get_or_create(
     name="Turma A — Ciclo I", defaults=dict(course="Teologia Básica", main_teacher=made[0], semester=dt.date(2026, 2, 2))
 )
 IteoRoom.objects.get_or_create(name="Turma B — Ciclo II", defaults=dict(course="Teologia Avançada", main_teacher=made[1], semester=dt.date(2026, 8, 3)))
-for title in ["Introdução Bíblica", "História da Igreja", "Hermenêutica"]:
-    IteoDiscipline.objects.get_or_create(room=room, name=title)
+for order, title in enumerate(["Introdução Bíblica", "História da Igreja", "Hermenêutica"], start=1):
+    IteoDiscipline.objects.get_or_create(room=room, name=title, defaults=dict(order=order))
 
 start = dt.date(2026, 9, 7)
 for w in range(5):
