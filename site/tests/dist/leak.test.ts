@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { distFiles, PRIVATE_SLUGS, readDist } from './helpers';
+import { distFiles, existsDist, PRIVATE_SLUGS, projectEntries, readDist } from './helpers';
 
 const sharedFiles = ['index.html', 'llms.txt'];
 
@@ -22,7 +22,15 @@ describe.each(PRIVATE_SLUGS)('private project %s', (slug) => {
     expect(main).not.toMatch(/<a[^>]+href="https?:/i);
   });
 
-  test.each([`projects/${slug}.md`, `projects/${slug}/cover.svg`])('%s contains no URL at all', (file) => {
+  // The placeholder cover.svg is generated only for projects without a real cover image.
+  const hasCover = Boolean(projectEntries.find((e) => e.slug === slug)?.data.cover);
+  const urlFree = [`projects/${slug}.md`, ...(hasCover ? [] : [`projects/${slug}/cover.svg`])];
+
+  test('placeholder cover exists exactly when there is no cover image', () => {
+    expect(existsDist(`projects/${slug}/cover.svg`)).toBe(!hasCover);
+  });
+
+  test.each(urlFree)('%s contains no URL at all', (file) => {
     const text = readDist(file).replace('http://www.w3.org/2000/svg', '');
     expect(text).not.toMatch(/https?:\/\/|www\./i);
   });
