@@ -1,0 +1,10 @@
+[
+  { "name": "1", "path": "/login", "waitFor": "#usuario" },
+  { "name": "cover", "path": "/login", "actions": [
+      { "fill": "#usuario", "value": "super@admin.com" },
+      { "fill": "#senha", "value": "masterkey" },
+      { "click": "button.is-success" },
+      { "waitFor": "body" }, { "wait": 2500 }
+    ], "fullPage": false },
+  { "name": "2", "path": "/geral", "viewport": { "width": 1920, "height": 1080 }, "waitFor": "#carousel-content-area img", "delay": 1500 }
+]

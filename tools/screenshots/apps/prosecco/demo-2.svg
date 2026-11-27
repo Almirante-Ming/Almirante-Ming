@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9333ea"/><stop offset="1" stop-color="#be123c"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#g)"/>
+<circle cx="1300" cy="200" r="260" fill="#ffffff" opacity="0.08"/><circle cx="1420" cy="760" r="180" fill="#ffffff" opacity="0.06"/>
+<text x="120" y="360" fill="#fff" font-family="sans-serif" font-size="110" font-weight="700">Mostra de</text>
+<text x="120" y="470" fill="#fff" font-family="sans-serif" font-size="110" font-weight="700">Projetos</text>
+<text x="120" y="580" fill="#fff" opacity="0.85" font-family="sans-serif" font-size="46">Trabalhos finais dos cursos técnicos · Auditório</text>
+<rect x="120" y="660" width="420" height="90" rx="45" fill="#fff"/><text x="330" y="720" text-anchor="middle" fill="#be123c" font-family="sans-serif" font-size="40" font-weight="700">Sexta, 19h</text>
+</svg>

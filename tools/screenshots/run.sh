@@ -59,7 +59,7 @@ docker network create --label "$LABEL" "$NET" >/dev/null
 # 2. Start the app. The app container must be reachable on $NET as "web-under-test".
 COMPOSE_ARGS=()
 if [ "$MODE" = dockerfile ]; then
-  docker build -q --label "$LABEL" -t "$PROJECT:latest" -f "$APPDIR/Dockerfile" "$SRC" >/dev/null
+  docker build -q --label "$LABEL" --build-context shots="$APPDIR" -t "$PROJECT:latest" -f "$APPDIR/Dockerfile" "$SRC" >/dev/null
   docker run -d --label "$LABEL" --name "$PROJECT-app" --network "$NET" --network-alias web-under-test \
     ${APP_ENV_FILE:+--env-file "$APPDIR/$APP_ENV_FILE"} "$PROJECT:latest" >/dev/null
 elif [ "$MODE" = compose ]; then
