@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { attrUrls, BASE, distFiles, existsDist, readDist } from './helpers';
+import { attrUrls, BASE, distFiles, existsDist, projectEntries, readDist } from './helpers';
 
 const pages = distFiles('.html');
 
@@ -24,8 +24,9 @@ describe.each(pages)('%s', (page) => {
   });
 });
 
-test('there are project pages for every project', () => {
-  expect(pages.filter((p) => p.startsWith('projects/')).length).toBeGreaterThanOrEqual(14);
+test.each(projectEntries.map((e) => e.slug))('%s has an HTML page and a raw .md', (slug) => {
+  expect(existsDist(`projects/${slug}/index.html`)).toBe(true);
+  expect(existsDist(`projects/${slug}.md`)).toBe(true);
 });
 
 describe('raw markdown served to agents', () => {

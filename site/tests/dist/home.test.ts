@@ -26,12 +26,14 @@ describe('home page', () => {
     if (hasPdf) expect(existsDist('cv.pdf')).toBe(true);
   });
 
-  test('featured section is present when a project is featured', () => {
-    expect(home).toContain('id="destaques"');
+  test('featured section is present exactly when a project is featured', () => {
+    const anyFeatured = projectEntries.some((e) => e.data.featured === true);
+    expect(home.includes('id="destaques"')).toBe(anyFeatured);
   });
 
-  test('private projects show the private status pill', () => {
-    expect(home).toContain('Em desenvolvimento · privado');
+  test('private status pill appears once per private project', () => {
+    const privates = projectEntries.filter((e) => e.data.visibility === 'private').length;
+    expect(home.split('Em desenvolvimento · privado').length - 1).toBeGreaterThanOrEqual(privates);
   });
 });
 

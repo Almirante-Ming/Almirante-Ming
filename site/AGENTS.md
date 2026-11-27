@@ -24,8 +24,7 @@ para editar o site não é preciso mexer em HTML.
 2. Preencha o frontmatter (tabela abaixo) e escreva o corpo em markdown, em PT-BR. Para linkar outro projeto no corpo, use o caminho absoluto `/Almirante-Ming/projects/<slug>/` (links relativos quebram no `.md` cru).
 3. Imagens (opcional): coloque-as em `src/assets/projects/<slug>/` e referencie com caminho relativo,
    por exemplo `cover: ../../assets/projects/<slug>/cover.png`. Sem `cover`, o site gera uma capa automática.
-4. Adicione o slug na lista `EXPECTED` de `tests/unit/content.test.ts`.
-5. Valide (veja abaixo).
+4. Valide (veja abaixo). Os testes leem os projetos que existem: para remover um projeto basta apagar o `.md`.
 
 ## Frontmatter
 

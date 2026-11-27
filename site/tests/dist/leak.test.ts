@@ -33,7 +33,3 @@ describe.each(PRIVATE_SLUGS)('private project %s', (slug) => {
     }
   });
 });
-
-test('there are private projects to check', () => {
-  expect(PRIVATE_SLUGS.length).toBeGreaterThanOrEqual(3);
-});
