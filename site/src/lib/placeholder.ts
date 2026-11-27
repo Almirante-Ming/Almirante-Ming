@@ -15,3 +15,16 @@ export function placeholderSvg(title: string, stack: string[]): string {
 <text x="80" y="610" fill="#8aa0b4" font-family="ui-monospace,monospace" font-size="22">almirante-ming</text>
 </svg>`;
 }
+
+/**
+ * Short content hash of the generated cover. Appended as `?v=` so browsers and the
+ * GitHub Pages CDN fetch a new image whenever the title, stack or design changes.
+ */
+export function placeholderVersion(title: string, stack: string[]): string {
+  let h = 0x811c9dc5;
+  for (const ch of placeholderSvg(title, stack)) {
+    h ^= ch.codePointAt(0)!;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36).padStart(7, '0');
+}

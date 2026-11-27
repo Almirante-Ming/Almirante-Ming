@@ -42,7 +42,7 @@ const related = isPrivate
       )}
     </header>
 
-    <Cover slug={entry.id} title={p.title} cover={p.cover} eager />
+    <Cover slug={entry.id} title={p.title} stack={p.stack} cover={p.cover} eager />
 
     {isPrivate
       ? <p class="private-note">Projeto privado. Código e detalhes ainda não são públicos.</p>

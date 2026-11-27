@@ -63,3 +63,11 @@ describe('home without featured projects', () => {
     }
   });
 });
+
+describe('placeholder cover URLs', () => {
+  test('carry a version so a stack change busts the browser cache', () => {
+    const srcs = [...home.matchAll(/src="([^"]*cover\.svg[^"]*)"/g)].map((m) => m[1]);
+    expect(srcs.length).toBeGreaterThan(0);
+    for (const s of srcs) expect(s).toMatch(/cover\.svg\?v=[0-9a-z]+$/);
+  });
+});

@@ -50,7 +50,7 @@ const a = about.data;
       <div class="features">
         {featured.map(({ slug, data }) => (
           <a class="feature" href={url(`projects/${slug}/`)}>
-            <Cover slug={slug} title={data.title} cover={data.cover} />
+            <Cover slug={slug} title={data.title} stack={data.stack} cover={data.cover} />
             <div class="feature-text">
               <h3>{data.title}</h3>
               <p>{data.summary}</p>

@@ -2,12 +2,13 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { url } from './url';
-interface Props { slug: string; title: string; cover?: ImageMetadata; eager?: boolean }
-const { slug, title, cover, eager = false } = Astro.props;
+import { placeholderVersion } from '../lib/placeholder';
+interface Props { slug: string; title: string; stack: string[]; cover?: ImageMetadata; eager?: boolean }
+const { slug, title, stack, cover, eager = false } = Astro.props;
 ---
 {cover
   ? <Image class="cover" src={cover} alt={`Capa de ${title}`} width={1200} loading={eager ? 'eager' : 'lazy'} />
-  : <img class="cover" src={url(`projects/${slug}/cover.svg`)} alt="" width="1200" height="630" loading={eager ? 'eager' : 'lazy'} />}
+  : <img class="cover" src={url(`projects/${slug}/cover.svg?v=${placeholderVersion(title, stack)}`)} alt="" width="1200" height="630" loading={eager ? 'eager' : 'lazy'} />}
 
 <style>
   .cover { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--line); }
