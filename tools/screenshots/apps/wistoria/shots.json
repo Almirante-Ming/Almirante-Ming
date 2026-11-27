@@ -1,0 +1,12 @@
+[
+  { "name": "1", "path": "/login/", "waitFor": "#id_username" },
+  { "name": "cover", "path": "/login/", "actions": [
+      { "fill": "#id_username", "value": "demo" },
+      { "fill": "#id_password", "value": "demo-pass-123" },
+      { "evaluate": "() => { const s = document.querySelector('#id_tenant'); s.value = 'iteo'; s.dispatchEvent(new Event('change', { bubbles: true })); }" },
+      { "click": "button[type=submit]" },
+      { "waitFor": "body" }, { "wait": 2000 }
+    ] },
+  { "name": "2", "path": "/iteo/painel/disciplinas/", "delay": 1500 },
+  { "name": "3", "path": "/iteo/painel/relatorios/", "delay": 1500 }
+]

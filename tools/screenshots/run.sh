@@ -49,7 +49,7 @@ trap cleanup EXIT
 if [ -n "${SRC_DIR:-}" ]; then
   SRC="$WORK/src"; cp -a "$SRC_DIR" "$SRC"
 elif [ -n "${REPO:-}" ]; then
-  SRC="$WORK/src"; gh repo clone "$REPO" "$SRC" -- -q --depth 1
+  SRC="$WORK/src"; gh repo clone "$REPO" "$SRC" -- -q --depth 1 ${CLONE_SUBMODULES:+--recurse-submodules --shallow-submodules}
 else
   SRC="$APPDIR"
 fi
@@ -90,6 +90,7 @@ fi
 mkdir -p "$OUT"
 docker run --rm --label "$LABEL" --network "$NET" --ipc=host --user "$(id -u):$(id -g)" -e HOME=/tmp \
   -v "$HERE/capture:/capture:ro" -v "$APPDIR/shots.json:/shots.json:ro" -v "$OUT:/out" \
+  ${FILES_DIR:+-v "$SRC/$FILES_DIR:/files:ro"} \
   -e BASE_URL="http://web-under-test:$PORT" "$PLAYWRIGHT_IMAGE" \
   sh -c 'mkdir -p /tmp/pw && cd /tmp/pw && npm i --silent --no-save playwright@1.65.1 >/dev/null 2>&1 && cp /capture/capture.mjs . && node capture.mjs /shots.json /out'
 echo "[shots] done: $(ls "$OUT" | wc -l) file(s) in $OUT"

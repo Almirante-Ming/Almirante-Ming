@@ -1,0 +1,21 @@
+# Merged over the repo's docker-compose.yml by run.sh.
+services:
+  db:
+    ports: !reset []
+    labels: { portfolio-shots: "1" }
+  redis:
+    ports: !reset []
+    labels: { portfolio-shots: "1" }
+  web:
+    labels: { portfolio-shots: "1" }
+    command: >
+      sh -c "python drf_reports/manage.py migrate --noinput &&
+             python drf_reports/manage.py runserver 0.0.0.0:8000"
+    networks:
+      default: {}
+      shots:
+        aliases: [web-under-test]
+networks:
+  shots:
+    name: ${NET}
+    external: true

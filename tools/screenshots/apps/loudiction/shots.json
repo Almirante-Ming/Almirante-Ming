@@ -1,0 +1,16 @@
+[
+  { "name": "1", "path": "/app/?diagnostics=1", "viewport": { "width": 1600, "height": 900 },
+    "actions": [ { "waitFunction": "() => globalThis.loudiction !== undefined" }, { "evaluate": "() => loudiction.go('LIBRARY')" }, { "wait": 2500 } ] },
+  { "name": "cover", "viewport": { "width": 1600, "height": 900 },
+    "actions": [
+      { "upload": "multitrack.musicxml", "trigger": "() => loudiction.importFile()" },
+      { "waitFunction": "() => { const s = loudiction.state(); return s.screen === 'VIEWER' || String(s.import).startsWith('report:'); }" },
+      { "evaluate": "() => { if (loudiction.state().screen !== 'VIEWER') loudiction.openReported(); }" },
+      { "waitFunction": "() => loudiction.state().screen === 'VIEWER'" },
+      { "mouse": [240, 870] }, { "wait": 3000 }
+    ] },
+  { "name": "2", "viewport": { "width": 1600, "height": 900 },
+    "actions": [ { "press": "u" }, { "wait": 3500 } ] },
+  { "name": "3", "viewport": { "width": 1600, "height": 900 },
+    "actions": [ { "press": "Escape" }, { "evaluate": "() => loudiction.go('METRONOME')" }, { "wait": 2500 } ] }
+]

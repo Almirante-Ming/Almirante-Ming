@@ -1,6 +1,7 @@
 // Usage: node capture.mjs <shots.json> <outDir>
 // shots.json: [{ name, path, viewport?: {width,height}, waitFor?: selector,
-//                actions?: [{click|fill|press|wait|goto, ...}], fullPage?, delay? }]
+//                actions?: [{click|fill|press|wait|waitFor|goto|evaluate|waitFunction|mouse|upload+trigger}],
+//                fullPage?, delay? }]
 import { readFileSync, statSync } from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -24,6 +25,14 @@ for (const s of shots) {
       if (a.click) await page.click(a.click);
       if (a.press) await page.keyboard.press(a.press);
       if (a.wait) await page.waitForTimeout(a.wait);
+      if (a.evaluate) await page.evaluate(a.evaluate);
+      if (a.waitFunction) await page.waitForFunction(a.waitFunction, null, { timeout: a.timeout ?? 120_000 });
+      if (a.mouse) await page.mouse.click(a.mouse[0], a.mouse[1]);
+      if (a.upload) {
+        // Trigger a file chooser with a JS expression and answer it with a file from /files.
+        const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.evaluate(a.trigger)]);
+        await chooser.setFiles(`/files/${a.upload}`);
+      }
       if (a.waitFor) await page.waitForSelector(a.waitFor, { timeout: 60_000 });
     }
     if (s.waitFor) await page.waitForSelector(s.waitFor, { timeout: 60_000 });
